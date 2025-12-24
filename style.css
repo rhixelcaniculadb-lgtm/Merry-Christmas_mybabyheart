@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(to bottom, #b30000, #006400);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  overflow-x: hidden;
+}
+
+.container {
+  text-align: center;
+  position: relative;
+}
+
+/* ================= ENVELOPE ================= */
+.envelope {
+  position: relative;
+  width: 260px;
+  height: 180px;
+  cursor: pointer;
+}
+
+.body {
+  width: 100%;
+  height: 100%;
+  background: #f5f5dc;
+  border-radius: 8px;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  background: #e6d8ad;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+}
+
+.click-text {
+  margin-top: 10px;
+  color: white;
+}
+
+/* ================= LETTER ================= */
+.letter {
+  display: none;
+  position: relative; /* IMPORTANT for scattered photos */
+  background: #fffaf0;
+  width: 90%;
+  max-width: 700px;
+  padding: 30px;
+  margin-top: 20px;
+  border-radius: 12px;
+  animation: slideUp 1s ease;
+}
+
+.letter h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  color: #b30000;
+  margin-bottom: 15px;
+}
+
+.letter p {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* ================= SIGNATURE ================= */
+.signature span {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+}
+
+/* ================= BUTTON ================= */
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #b30000;
+  color: white;
+  cursor: pointer;
+}
+
+/* ================= SCATTERED PHOTOS ================= */
+.side-photos {
+  position: absolute;
+  top: 50%;
+  width: 220px;
+  height: 420px;
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.letter.show .side-photos {
+  opacity: 1;
+}
+
+.side-photos.left {
+  left: -250px;
+}
+
+.side-photos.right {
+  right: -250px;
+}
+
+.instax {
+  position: absolute;
+  width: 120px;
+  height: 160px;
+  object-fit: cover;
+  background: white;
+  padding: 8px;
+  border-radius: 6px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: transform 0.3s;
+  animation: scatterIn 1s ease forwards;
+  animation-delay: var(--delay);
+}
+
+/* LEFT POSITIONS */
+.s1 { top: 0; left: 20px;  --rotate: -10deg; --delay: 0.1s; }
+.s2 { top: 70px; left: 80px; --rotate: 6deg;   --delay: 0.2s; }
+.s3 { top: 150px; left: 10px;--rotate: 4deg;   --delay: 0.3s; }
+.s4 { top: 230px; left: 90px;--rotate: -6deg;  --delay: 0.4s; }
+.s5 { top: 310px; left: 30px;--rotate: 8deg;   --delay: 0.5s; }
+
+/* RIGHT POSITIONS */
+.s6  { top: 0; left: 40px;  --rotate: 8deg;   --delay: 0.1s; }
+.s7  { top: 80px; left: 0;  --rotate: -6deg;  --delay: 0.2s; }
+.s8  { top: 160px; left: 70px;--rotate: 4deg; --delay: 0.3s; }
+.s9  { top: 240px; left: 20px;--rotate: -8deg;--delay: 0.4s; }
+.s10 { top: 320px; left: 90px;--rotate: 6deg; --delay: 0.5s; }
+
+/* Hover */
+.instax:hover {
+  transform: scale(1.05) rotate(0deg);
+  z-index: 5;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scatterIn {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1) rotate(var(--rotate));
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+  .side-photos {
+    display: none;
+  }
+}
